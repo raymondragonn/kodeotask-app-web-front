@@ -1,137 +1,52 @@
-# KodeoTask - Sistema de Gestión de Tareas Colaborativas
+# KodeoTask
 
-Aplicación de gestión de tareas colaborativas con arquitectura Cliente-Servidor que implementa RESTful API, comunicación TCP/UDP, multithreading y autenticación.
+Collaborative task manager. This repository is the Angular client; the server is a plain Java TCP/UDP server with MySQL ([KodeoTaskBackend](https://github.com/raymondragonn/KodeoTaskBackend)).
 
-## Características
+**Category:** Work · Built at Kodeo
+**Status:** Prototype
+**Stack:** Angular 19 · TypeScript · SCSS · ngx-toastr · STOMP / SockJS
 
-- ✅ **Arquitectura Cliente-Servidor**: Cliente Angular y Servidor Java
-- ✅ **RESTful API**: POST, GET, PUT, DELETE para gestión de tareas
-- ✅ **Sockets TCP**: Comunicación confiable para solicitudes REST
-- ✅ **Sockets UDP**: Notificaciones en tiempo real
-- ✅ **Multithreading**: Servidor maneja múltiples clientes concurrentemente
-- ✅ **Autenticación**: Sistema de login/registro con tokens
-- ✅ **Base de Datos**: SQLite para persistencia de datos
+## Features
 
-## Requisitos
+- Sign up and log in (`/register`, `/login`) with a Bearer token stored on the client
+- Task board (`/tasks`): create, edit, delete and filter tasks by status (pending, in progress, completed)
+- Tasks with description, category/list, due date and several assigned users
+- User list to pick assignees
+- Toast notifications; real-time updates through a STOMP over SockJS client (`/ws`), since browsers cannot use the server's UDP notifications directly
 
-- Java 17 o superior
-- Maven 3.6+
-- Node.js 18+ y npm
-- Angular CLI 19+
+## Getting started
 
-## Instalación
+Prerequisites: Node.js 18+ and the Angular CLI 19. Start the back end first (TCP on port 8081, UDP on 8082 by default).
 
-### Servidor Java
-
-1. Navega a la carpeta del servidor:
-```bash
-cd server
-```
-
-2. Compila el proyecto:
-```bash
-mvn clean compile
-```
-
-3. Ejecuta el servidor:
-```bash
-mvn exec:java -Dexec.mainClass="com.kodeotask.server.KodeoTaskServer"
-```
-
-El servidor se iniciará en:
-- **TCP**: Puerto 8080 (para REST API)
-- **UDP**: Puerto 8081 (para notificaciones)
-
-### Cliente Angular
-
-1. Instala las dependencias:
 ```bash
 npm install
-```
-
-2. Inicia el servidor de desarrollo:
-```bash
-npm start
-```
-
-La aplicación estará disponible en `http://localhost:4200`
-
-## Uso
-
-1. **Registro**: Crea una nueva cuenta en `/register`
-2. **Login**: Inicia sesión con tus credenciales en `/login`
-3. **Gestión de Tareas**: 
-   - Crea nuevas tareas
-   - Actualiza el estado de las tareas
-   - Asigna tareas a otros usuarios
-   - Elimina tareas
-   - Filtra por estado
-
-## API Endpoints
-
-### Autenticación
-- `POST /api/auth/register` - Registrar nuevo usuario
-- `POST /api/auth/login` - Iniciar sesión
-
-### Tareas
-- `GET /api/tasks` - Obtener todas las tareas del usuario
-- `GET /api/tasks/{id}` - Obtener una tarea específica
-- `POST /api/tasks` - Crear nueva tarea
-- `PUT /api/tasks/{id}` - Actualizar tarea
-- `DELETE /api/tasks/{id}` - Eliminar tarea
-
-**Nota**: Todas las rutas de tareas requieren autenticación mediante token Bearer.
-
-## Estructura del Proyecto
-
-```
-KodeoTask/
-├── server/                 # Servidor Java
-│   ├── src/main/java/
-│   │   └── com/kodeotask/
-│   │       ├── model/      # Modelos de datos
-│   │       ├── database/   # Gestión de BD
-│   │       └── server/     # Servidores TCP/UDP y REST
-│   └── pom.xml
-└── src/                    # Cliente Angular
-    └── app/
-        ├── components/     # Componentes UI
-        ├── services/      # Servicios de comunicación
-        └── models/        # Modelos TypeScript
-```
-
-## Notificaciones UDP
-
-El servidor envía notificaciones UDP cuando:
-- Se crea una nueva tarea
-- Se actualiza una tarea
-- Se asigna una tarea a un usuario
-- Se elimina una tarea
-
-**Nota**: En navegadores web, UDP no está disponible directamente. El cliente Angular está preparado para usar WebSocket como alternativa para notificaciones en tiempo real.
-
-## Base de Datos
-
-La aplicación usa SQLite. El archivo `kodeotask.db` se crea automáticamente en la raíz del proyecto del servidor.
-
-## Desarrollo
-
-### Compilar el servidor
-```bash
-cd server
-mvn clean package
-```
-
-### Ejecutar tests
-```bash
-# Servidor
-cd server
-mvn test
-
-# Cliente
+npm start        # ng serve, http://localhost:4200
+npm run build
 npm test
 ```
 
-## Licencia
+The API address and ports are set in `src/environments/environment.ts` (`apiUrl`, `serverHost`, `tcpPort`, `udpPort`).
 
-Este proyecto es de código abierto y está disponible para uso educativo.
+## API used
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/auth/register` | Register |
+| POST | `/api/auth/login` | Log in |
+| GET | `/api/users` | List users |
+| GET | `/api/tasks` | List the user's tasks |
+| GET | `/api/tasks/{id}` | Get a task |
+| POST | `/api/tasks` | Create a task |
+| PUT | `/api/tasks/{id}` | Update a task |
+| DELETE | `/api/tasks/{id}` | Delete a task |
+
+Task routes require `Authorization: Bearer <token>`.
+
+## Project structure
+
+```
+src/app/components/   login, register, tasks
+src/app/services/     auth, task, user and notification services
+src/app/models/       Task and User models
+src/environments/     API URL and ports
+```
