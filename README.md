@@ -2,7 +2,7 @@
 
 Collaborative task manager. This repository is the Angular client; the server is a plain Java TCP/UDP server with MySQL ([KodeoTaskBackend](https://github.com/raymondragonn/KodeoTaskBackend)).
 
-**Category:** Work · Built at Kodeo
+**Category:** Academic · University course project
 **Status:** Prototype
 **Stack:** Angular 19 · TypeScript · SCSS · ngx-toastr · STOMP / SockJS
 
